@@ -4,3 +4,9 @@
     name: "{{ clamav_daemon }}"
     state: restarted
   when: clamav_daemon_state != 'stopped'
+
+- name: Restart clamav-clamonacc
+  service:
+    name: "{{ clamav_clamonacc_daemon }}"
+    state: restarted
+  when: clamav_clamonacc_daemon_state != 'stopped'

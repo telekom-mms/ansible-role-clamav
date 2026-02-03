@@ -9,6 +9,11 @@
     clamav_freshclam_daemon: "{{ __clamav_freshclam_daemon }}"
   when: clamav_freshclam_daemon is not defined
 
+- name: Define clamav_clamonacc_daemon.
+  set_fact:
+    clamav_clamonacc_daemon: "{{ __clamav_clamonacc_daemon }}"
+  when: clamav_clamonacc_daemon is not defined
+
 - name: Define clamav_packages.
   set_fact:
     clamav_packages: "{{ __clamav_packages | list }}"

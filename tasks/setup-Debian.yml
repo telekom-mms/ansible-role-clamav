@@ -1,0 +1,18 @@
+---
+- name: Ensure Service Override directory exists for clamonacc.
+  ansible.builtin.file:
+    path: /etc/systemd/system/clamav-clamonacc.service.d
+    state: directory
+    mode: '0755'
+  when: clamav_clamonacc_daemon_override
+
+- name: Create Service Override for clamonacc.
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/clamav-clamonacc.service.d/override.conf
+    content: |
+      [Service]
+      ExecStart=
+      ExecStart={{ clamav_clamonacc_daemon_exec_override }}
+    mode: '0644'
+  when: clamav_clamonacc_daemon_override
+  notify: Restart clamav-clamonacc

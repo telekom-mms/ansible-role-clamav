@@ -4,6 +4,7 @@ clamav_daemon_config_path: /etc/clamav/clamd.conf
 clamav_freshclam_daemon_config_path: /etc/clamav/freshclam.conf
 __clamav_daemon: 'clamav-daemon'
 __clamav_freshclam_daemon: 'clamav-freshclam'
+__clamav_clamonacc_daemon: 'clamav-clamonacc'
 __clamav_packages:
   - clamav
   - clamav-base
